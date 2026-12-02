@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "symtt"
+version = "0.1.0"
+description = "Symbolic (named-dimension) tensor trains in PyTorch, with broadcasting and recompressed Hadamard products."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Samy Badreddine" }]
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "opt-einsum>=3.3",
+    "einops>=0.6",
+    "tqdm>=4.60",
+]
+
+[project.urls]
+Repository = "https://github.com/sbadredd/symtt"
+Paper = "https://arxiv.org/abs/2611.13862"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["symtt"]
+
