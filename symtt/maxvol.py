@@ -8,7 +8,6 @@ import torch
 from einops import rearrange, repeat
 from scipy.linalg import qr as scipy_qr
 
-# from teneva.maxvol import maxvol, maxvol_rect
 from tqdm import tqdm
 
 from symtt.base import TT
@@ -151,7 +150,6 @@ def maxvol_pivots(A: torch.Tensor, rmax: int) -> torch.Tensor:
         _, _, Vt, _ = truncated_svd(A, rmax=max_rows)
         A = A @ Vt.T  # (n, max_rows)
         r = max_rows
-    # A_np = A.detach().cpu().numpy().astype(np.float64)
     if max_rows == r:
         indices, _ = maxvol(A)
     else:
@@ -160,7 +158,6 @@ def maxvol_pivots(A: torch.Tensor, rmax: int) -> torch.Tensor:
         assert max_new_rows >= 0, "max_rows must be greater than the number of features (r)"
         indices, _ = maxvol_rect(A, dr_max=max_new_rows)
 
-    # return torch.tensor(indices, device=A.device, dtype=torch.long)
     return indices
 
 

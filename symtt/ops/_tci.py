@@ -156,7 +156,6 @@ def L2R_TCI(
             ]
             op_approx = op(all_scaled_approx)
             op_approx = rearrange(op_approx, "pL n ... pR -> (pL n) (... pR)")
-            # local_eps = eps * op_approx.abs().max().item()
             local_eps = eps
             Ct, Zt, pivot, _ = prrLDU(op_approx.T, eps=local_eps, rmax=rmax)
         else:
@@ -253,7 +252,6 @@ def R2L_TCI(
             ]
             op_approx = op(all_scaled_approx)
             op_approx = rearrange(op_approx, "pL ... n pR -> (pL ...) (n pR)")
-            # local_eps = eps * op_approx.abs().max().item()
             local_eps = eps
             Ct, Zt, pivot, _ = prrLDU(op_approx, eps=local_eps, rmax=rmax)
         else:

@@ -6,7 +6,6 @@ from typing import Literal
 import numpy as np
 import torch
 
-# from rsi import HadamardTT_RSI_fs
 from tqdm import tqdm
 
 from symtt.base import TT
@@ -20,44 +19,6 @@ from symtt.sketch import (
 from ._tci import L2R_TCI, R2L_TCI
 
 logger = logging.getLogger(__name__)
-
-
-# def rsi_thirdparty(
-#     tts: list[TT],
-#     open_sites: int = 2,
-#     rmax: int = 1024,
-#     eps: float = 0.0,
-#     oversample: int = 50,
-#     seed: int = 0,
-#     **kwargs,
-# ) -> TT:
-#     """RSI routine
-
-#     Args:
-#         tts: List of TT tensors to be multiplied element-wise.
-#         open_sites: Number of indices to be open (unsketched).
-#         rmax: Maximum bond dimension of output TT.
-#         eps: Tolerance for truncation. 0 = use rmax only.
-#         oversample: Oversampling parameter for sketching.
-#         seed: Random seed for reproducibility.
-#     """
-#     numpy_tt_cores = [[c.cpu().numpy() for c in tt.cores] for tt in tts]
-#     physical_dim = min([core.shape[1] for core in tts[0].cores])
-#     sketch_dim = int(np.ceil(rmax / physical_dim)) + oversample
-#     tt_g, ranks_g, interp_sets = HadamardTT_RSI_fs(
-#         numpy_tt_cores,
-#         contract_core_number=open_sites,
-#         max_rank=rmax,
-#         eps=eps,
-#         sketch_dim=sketch_dim,
-#         seed=seed,
-#     )
-#     return TT(
-#         [
-#             torch.from_numpy(core).to(tts[0].cores[0].dtype).to(tts[0].cores[0].device)
-#             for core in tt_g
-#         ]
-#     )
 
 
 def rsi(

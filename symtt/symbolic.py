@@ -629,8 +629,6 @@ def broadcast_factors(
             for name in f.names:
                 if name not in name_order:
                     name_order.append(name)
-        # name_order = [name for f in factors for name in f.names]
-        # name_order = list(dict.fromkeys(name_order))
     name_to_dim = {name: f.dim_of_name(name) for f in factors for name in f.names}
     named_dimensions = [(name, name_to_dim[name]) for name in name_order if name in name_to_dim]
     return [f.broadcast_to_dimensions(named_dimensions) for f in factors]

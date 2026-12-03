@@ -188,7 +188,6 @@ def weighted_inner(
         else:
             pattern_right = " ".join(["b", "K"] + [f"q{i}" for i in range(M)])
         pattern = pattern_left + " -> " + pattern_right
-        # m = contract(pattern, m, *cores, probs, slice_over=["b", "K"], chunk_size=8)
         m = contract(pattern, m, *cores, probs, backend="torch")
         if name in keep_names:
             m = rearrange(m, "b K N ... -> b (K N) ...")
