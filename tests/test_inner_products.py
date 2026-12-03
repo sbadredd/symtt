@@ -62,7 +62,7 @@ def test_inner_keep_multiple_names():
     # inner returns dims in var_order, product.marginalize keeps original order
     # both should have order [a, c] since that's the order in var_order and in the TT
     assert result.shape == ref.shape, f"shapes differ: {result.shape} vs {ref.shape}"
-    assert torch.allclose(result, ref, atol=1e-3), f"max diff={( result - ref).abs().max()}"
+    assert torch.allclose(result, ref, atol=1e-3), f"max diff={(result - ref).abs().max()}"
 
 
 # ---------------------------------------------------------------------------
@@ -208,7 +208,9 @@ def test_weighted_inner_batch_keep_names():
     assert torch.allclose(result[1], ref * 0.5**n_vars, atol=1e-3)
 
     # extract_log_scale=False
-    m2, s2 = weighted_inner([stt1, stt2], probs, var_order, keep_names=keep, extract_log_scale=False)
+    m2, s2 = weighted_inner(
+        [stt1, stt2], probs, var_order, keep_names=keep, extract_log_scale=False
+    )
     assert torch.allclose(m2[0], ref, atol=1e-3)
     assert torch.allclose(m2[1], ref * 0.5**n_vars, atol=1e-3)
 
@@ -226,7 +228,9 @@ def _factors_and_probs(batch=(2, 3)):
     ]
     var_order = ["a", "b", "c", "d"]
     dims = {"a": 3, "b": 4, "c": 2, "d": 3}
-    probs = {n: torch.softmax(torch.randn(*batch, d, dtype=torch.float64), -1) for n, d in dims.items()}
+    probs = {
+        n: torch.softmax(torch.randn(*batch, d, dtype=torch.float64), -1) for n, d in dims.items()
+    }
     return factors, var_order, probs
 
 

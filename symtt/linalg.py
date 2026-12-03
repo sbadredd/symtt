@@ -302,5 +302,3 @@ def column_interpolative_prrldu(
     C = M[:, skel_columns]
 
     return C, Z, skel_columns, inf_error
-
-

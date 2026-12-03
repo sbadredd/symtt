@@ -471,9 +471,7 @@ class SymTT:
         if isinstance(other, SymTensor):
             other = other.tt_svd()
         x, y = broadcast_factors([self, other])
-        return SymTT(
-            x.tt * y.tt, x.names, desc=binary_op_desc("*", self.desc, other.desc)
-        )
+        return SymTT(x.tt * y.tt, x.names, desc=binary_op_desc("*", self.desc, other.desc))
 
     def __sub__(self, other: SymTT | int | float | SymTensor) -> SymTT:
         """Subtract two SymTTs."""
@@ -612,6 +610,7 @@ class SymTT:
         new_tensor_train = TT(new_cores)
 
         return SymTT(new_tensor_train, target_names, self.desc)
+
 
 T = TypeVar("T", SymTensor, SymTT)
 

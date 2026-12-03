@@ -156,9 +156,7 @@ def hround_eliminate(
             # Final emitted core: keep the remaining bond, which is 1 unless the
             # eliminated mode was last (then `left` still has to be absorbed below).
             r_l = W.shape[0]
-            cores.append(
-                rearrange(W_flat, "(r_l n) r -> r_l n r", n=n, r_l=r_l).to(storage_device)
-            )
+            cores.append(rearrange(W_flat, "(r_l n) r -> r_l n r", n=n, r_l=r_l).to(storage_device))
     if elim_index == M - 1:
         # The trailing `left` (r_l, 1, 1) carries the summed last mode; absorb it.
         tail = left.reshape(left.shape[0], 1).to(storage_device)

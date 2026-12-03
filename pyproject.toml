@@ -28,6 +28,7 @@ Paper = "https://arxiv.org/abs/2611.13862"
 dev = [
     "pytest>=8.0",
     "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
 ]
 
 [tool.hatch.build.targets.wheel]

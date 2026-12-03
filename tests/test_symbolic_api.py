@@ -46,7 +46,9 @@ def test_binary_ops_broadcast_over_union_of_names(op, ref):
     assert torch.allclose(tt.full().tensor, expected)
     # SymTT combined with a dense SymTensor operand
     mixed = op(ft, g)
-    assert rel_err(mixed.full().tensor, expected) < 1e-5  # SymTensor operand goes through float32 TT-SVD
+    assert (
+        rel_err(mixed.full().tensor, expected) < 1e-5
+    )  # SymTensor operand goes through float32 TT-SVD
 
 
 @pytest.mark.parametrize(
@@ -95,9 +97,7 @@ def test_broadcast_to_dimensions_and_permute():
     f, _, ft, _ = _fg()
     out = ft.broadcast_to_dimensions([("v", 2), ("x", DX), ("w", 3), ("y", DY)])
     assert out.names == ["v", "x", "w", "y"]
-    assert torch.allclose(
-        out.full().tensor, f.tensor[None, :, None, :].expand(2, DX, 3, DY)
-    )
+    assert torch.allclose(out.full().tensor, f.tensor[None, :, None, :].expand(2, DX, 3, DY))
     p = f.permute_names(["y", "x"])
     assert p.names == ["y", "x"] and torch.allclose(p.tensor, f.tensor.T)
 

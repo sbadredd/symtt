@@ -76,5 +76,3 @@ def multiply(
     else:
         raise ValueError(f"Unknown method {method!r}.")
     return SymTT(reduce(pairwise, tts), names)
-
-

@@ -171,6 +171,4 @@ def test_marginalize_faster_when_keeping_middle():
     # The optimized version should be meaningfully faster (at least 1.5x).
     # In practice the gap is much larger because the naive version does
     # O(n/2 * r^2 * d) work on the right suffix vs O(n/2 * r^2) for the optimized.
-    assert t_opt < t_naive, (
-        f"Optimized ({t_opt:.4f}s) should be faster than naive ({t_naive:.4f}s)"
-    )
+    assert t_opt < t_naive, f"Optimized ({t_opt:.4f}s) should be faster than naive ({t_naive:.4f}s)"

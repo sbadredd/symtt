@@ -87,7 +87,10 @@ def contract(
     elif backend == "oe":
         if slice_over:
             return sliced_oe_contract(
-                equation, *tensors, optimize="optimal", sequenced_sym=slice_over,
+                equation,
+                *tensors,
+                optimize="optimal",
+                sequenced_sym=slice_over,
                 chunk_sizes=chunk_sizes,
             )
         return oe.contract(equation, *tensors)
@@ -176,9 +179,7 @@ def sliced_oe_contract(
             t.select(pos, 0) if pos is not None else t
             for t, pos in zip(tensors, sym_pos_per_operand)
         ]
-        child_optimize, _ = oe.contract_path(
-            reduced_equation, *example_tensors, optimize="optimal"
-        )
+        child_optimize, _ = oe.contract_path(reduced_equation, *example_tensors, optimize="optimal")
         del example_tensors
         result_acc = None
         for i in range(n_size):

@@ -54,7 +54,7 @@ from symtt.ops import multiply
 f = SymTensor(torch.rand(4, 5), ["x", "y"]).tt_svd()
 g = SymTensor(torch.rand(5, 3), ["y", "z"]).tt_svd()
 
-h = f * g                       # exact product, broadcast to names ["x", "y", "z"]
+h = f * g  # exact product, broadcast to names ["x", "y", "z"]
 print(h.names, h.tt.ranks)
 
 # Same product with ranks capped (method: "hround", "hatt", "tci", "rsi", ...)
@@ -66,7 +66,8 @@ h_y = h.marginalize(["x", "z"], weights={"x": torch.rand(4), "z": torch.rand(3)}
 
 # A batch of 32 weightings over several factors, without forming f * g
 w = {"x": torch.rand(32, 4), "y": torch.rand(32, 5), "z": torch.rand(32, 3)}
-mantissa, log_scale = weighted_inner([f, g], w, var_order=["x", "y", "z"])  # value = mantissa * exp(log_scale)
+# value = mantissa * exp(log_scale), kept apart to avoid under/overflow
+mantissa, log_scale = weighted_inner([f, g], w, var_order=["x", "y", "z"])
 
 # Most likely assignments (if the TT encodes some likelihood or truth degree)
 assignments, values = topk(h, k=3)
