@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import math
 import sys
 from functools import reduce
 from operator import mul
@@ -147,10 +148,16 @@ class TT:
         core_0 = -self.cores[0]
         return TT([core_0] + self.cores[1:])
 
+    def constant_like(self, value: float) -> TT:
+        """Exact rank-1 TT with the same dims, dtype and device, equal to `value` everywhere."""
+        cores = [torch.ones(1, n, 1, dtype=self.dtype, device=self.device) for n in self.dims]
+        cores[0] = cores[0] * value
+        return TT(cores)
+
     def __add__(self, other: TT | int | float | torch.Tensor) -> TT:
         """Element-wise addition of two TTs."""
         if isinstance(other, (int, float)):
-            other = torch.ones(self.dims) * other
+            other = self.constant_like(other)
         if isinstance(other, torch.Tensor):
             other, _ = tt_svd(other)
         if not self.compatible(other):
@@ -217,7 +224,8 @@ class TT:
 
         Args:
             tt (TT): The input TT tensor to be rounded.
-            eps (float, optional): Relative residual tolerance for the rounding process.
+            eps (float, optional): Relative truncation threshold applied at each of the d-1
+                    SVD steps, so the overall relative error is at most sqrt(d-1) * eps.
                     Defaults to 1e-10.
             rmax (int or list[int], optional): Maximum rank(s) for the rounded TT.
                     Can be a single integer applied to all cores or a list specifying max rank for
@@ -226,7 +234,7 @@ class TT:
 
         Returns:
             TT: The rounded TT tensor.
-            float: The relative error of the rounding process.
+            float: The relative Frobenius error of the rounding.
         """
         # if rmax is a list, make sure the length matches the rank lenght of the core, and the first and last entry are 1
         cores = self.cores.copy()
@@ -268,7 +276,7 @@ class TT:
             cores[i] *= scale_factor
 
         if current_total_energy > 0:
-            relative_error = total_lost_energy / current_total_energy
+            relative_error = math.sqrt(total_lost_energy / current_total_energy)
         else:
             relative_error = 0.0
 
@@ -288,8 +296,8 @@ class TT:
         for i, core in enumerate(cores):
             r_scale = core.abs().max()
             if r_scale > 0:
-                core /= r_scale
-                log_scale += torch.log(r_scale)
+                core = core / r_scale
+                log_scale = log_scale + torch.log(r_scale)
             cores[i] = core
         return TT(cores), log_scale
 
@@ -370,13 +378,14 @@ def tt_svd(
 
     Args:
         tensor (torch.Tensor): The input full tensor to be converted.
-        eps (float, optional): Relative energy threshold for truncation at each step. Defaults to 1e-6.
+        eps (float, optional): Relative truncation threshold applied at each of the d-1 SVD
+            steps, so the overall relative error is at most sqrt(d-1) * eps. Defaults to 1e-6.
         rmax (int, optional): Maximum rank for the truncated SVD at each step. Defaults to sys.maxsize.
         verbose (bool, optional): If True, displays progress during conversion. Defaults to False.
 
     Returns:
         TT: The resulting TT representation of the input tensor.
-        float: The relative error of the conversion process.
+        float: The relative Frobenius error ``||tensor - tt|| / ||tensor||``.
     """
     dims = tensor.shape
     total_energy = (torch.norm(tensor) ** 2).item()
@@ -397,7 +406,7 @@ def tt_svd(
     ranks.append(1)
     last_core = X.reshape(ranks[-2], dims[-1], ranks[-1])
     cores.append(last_core)
-    relative_error = accumulated_loss / total_energy if total_energy > 0 else 0.0
+    relative_error = math.sqrt(accumulated_loss / total_energy) if total_energy > 0 else 0.0
     return TT(cores), relative_error
 
 

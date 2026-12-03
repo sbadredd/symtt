@@ -54,10 +54,15 @@ class SymTensor:
     def numel(self) -> int:
         return self.tensor.numel()
 
+    def _constant_like(self, value: float) -> SymTensor:
+        dtype = self.tensor.dtype if self.tensor.dtype.is_floating_point else None
+        tensor = torch.full(self.tensor.shape, float(value), dtype=dtype, device=self.tensor.device)
+        return SymTensor(tensor, self.names, desc=str(value))
+
     def __add__(self, other: SymTensor | int | float) -> SymTensor:
         """Add two SymTensors."""
         if isinstance(other, (int, float)):
-            other = SymTensor(torch.ones(self.tensor.shape) * other, self.names)
+            other = self._constant_like(other)
         x, y = broadcast_factors([self, other])
         return SymTensor(
             x.tensor + y.tensor,
@@ -68,7 +73,7 @@ class SymTensor:
     def __mul__(self, other: SymTensor | int | float) -> SymTensor:
         """Multiply two SymTensors."""
         if isinstance(other, (int, float)):
-            other = SymTensor(torch.ones(self.tensor.shape) * other, self.names)
+            other = self._constant_like(other)
         x, y = broadcast_factors([self, other])
         return SymTensor(
             x.tensor * y.tensor,
@@ -110,7 +115,7 @@ class SymTensor:
     ) -> SymTT:
         """Convert the SymTensor to a SymTT using TT-SVD.
         Args:
-            eps: Relative error tolerance (0 to 1).
+            eps: Relative truncation threshold per SVD step (overall error <= sqrt(d-1) * eps).
             absolute_tolerance: Singular values below this threshold are strictly cut.
             rmax: Maximum rank.
             rtol: If given, truncate on ``s_i >= rtol * s_0`` instead of on relative
@@ -451,7 +456,7 @@ class SymTT:
     def __add__(self, other: SymTT | int | float | SymTensor) -> SymTT:
         """Add two SymTTs."""
         if isinstance(other, (int, float)):
-            other = SymTensor(torch.ones(self.tt.dims) * other, self.names)
+            other = SymTT(self.tt.constant_like(other), self.names, desc=str(other))
         if isinstance(other, SymTensor):
             other = other.tt_svd()
         x, y = broadcast_factors([self, other])
@@ -498,7 +503,7 @@ class SymTT:
     ) -> SymTT:
         """Round the tensor train to the given relative tolerance.
         Args:
-            eps: Relative error tolerance (0 to 1).
+            eps: Relative truncation threshold per SVD step (overall error <= sqrt(d-1) * eps).
             atol: Singular values below this threshold are strictly cut.
             rmax: Maximum rank.
             rtol: If given, truncate on ``s_i >= rtol * s_0`` instead of on relative

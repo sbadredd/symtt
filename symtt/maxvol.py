@@ -139,11 +139,13 @@ def maxvol_pivots_QRsurrogate(matrix: torch.Tensor, rmax: int) -> torch.Tensor:
     """
     A = matrix.detach().cpu().numpy()  # (candidates, features)
 
-    # QRCP selects columns, so transpose: columns of A.T = rows of A
+    # QRCP selects columns, so transpose: columns of A.T = rows of A. The pivot order ranks
+    # all rows (most independent first), so it can return more rows than A has columns,
+    # like `maxvol_pivots` does.
     _, _, P = scipy_qr(A.T, mode="economic", pivoting=True)
-    rank = min(rmax, A.shape[0], A.shape[1])
+    k = min(rmax, A.shape[0])
 
-    return torch.tensor(P[:rank], device=matrix.device, dtype=torch.long)
+    return torch.tensor(P[:k], device=matrix.device, dtype=torch.long)
 
 
 def maxvol_pivots(A: torch.Tensor, rmax: int) -> torch.Tensor:
@@ -203,10 +205,12 @@ def maxvol(A, e=1.05, k=100):
     # pick the row with the largest entry (the permutation's assignment).
     I = P[:, :r].argmax(dim=0)
 
-    # Solve U^T Q = A^T  =>  Q = U^{-T} A^T
-    Q = torch.linalg.solve_triangular(U, A.T, upper=True, left=True, unitriangular=False)
-    # Solve L[:r, :]^T B^T = Q  =>  B^T = L[:r,:]^{-T} Q
-    B = torch.linalg.solve_triangular(L[:r, :], Q, upper=False, left=True, unitriangular=True).T
+    # B = A @ inv(A[I]) with A[I] = L[:r] @ U, computed as B^T = L[:r]^{-T} U^{-T} A^T
+    # (teneva: two solve_triangular calls with trans=1).
+    # Solve U^T Q = A^T (U^T is lower triangular)  =>  Q = U^{-T} A^T
+    Q = torch.linalg.solve_triangular(U.T, A.T, upper=False, left=True, unitriangular=False)
+    # Solve L[:r, :]^T B^T = Q (L[:r]^T is unit upper triangular)  =>  B^T = L[:r]^{-T} Q
+    B = torch.linalg.solve_triangular(L[:r, :].T, Q, upper=True, left=True, unitriangular=True).T
 
     # --- Iterative refinement ---
     for _ in range(k):

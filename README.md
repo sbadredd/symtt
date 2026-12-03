@@ -35,7 +35,7 @@ tensor-train algorithms. **If you use one of them, please also cite the original
 
 | Algorithm | In `symtt` | Original work |
 | --- | --- | --- |
-| TT-SVD and TT rounding | `tt_svd`, `TT.round`, `SymTT.round`, `ops.hround` (rounding of a Hadamard product, site by site) | Oseledets, [Tensor-Train Decomposition](https://doi.org/10.1137/090752286), SIAM J. Sci. Comput. 2011 |
+| TT-SVD and TT rounding | `tt_svd`, `TT.round`, `SymTT.round`, `ops.hround` (rounding of a Hadamard product site by site; quasi-optimal when truncating, see its docstring) | Oseledets, [Tensor-Train Decomposition](https://doi.org/10.1137/090752286), SIAM J. Sci. Comput. 2011 |
 | HaTT | `ops.hatt`, `ops.hatt_iterative` | Sun, Huang, Xiao, Yang, [HaTT: Hadamard avoiding TT recompression](https://arxiv.org/abs/2410.04385), 2024 |
 | Tensor cross interpolation (TCI) | `ops.tci` | Oseledets, Tyrtyshnikov, [TT-cross approximation for multidimensional arrays](https://doi.org/10.1016/j.laa.2009.07.024), Linear Algebra Appl. 2010; prrLDU variant from Núñez Fernández et al., [Learning tensor networks with tensor cross interpolation](https://doi.org/10.21468/SciPostPhys.18.3.104), SciPost Phys. 2025 |
 | Recursive sketched interpolation (RSI) | `ops.rsi` | Meng, Khoo, Li, Stoudenmire, [Recursive Sketched Interpolation: Efficient Hadamard Products of Tensor Trains](https://arxiv.org/abs/2602.17974), 2026 |

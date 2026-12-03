@@ -1,6 +1,11 @@
 """TT-Round of a Hadamard product, computed site by site without forming the full-rank product.
 
-The rounding (QR sweep + truncated SVD sweep) is the TT-rounding algorithm of Oseledets.
+The rounding (QR sweep + truncated SVD sweep) follows the TT-rounding algorithm of Oseledets.
+The QR sweep orthogonalizes the two factors separately; their Hadamard product is then not
+exactly orthonormal (the cores share the physical index), so the truncations are
+quasi-optimal: exact without truncation, and within a small factor of optimal TT-rounding of
+the explicit product when truncating. Orthogonalizing the product itself would cost
+O((r_a r_b)^3) per core, which is what this routine avoids.
 If you use this method, please cite the original paper(s).
 
 References:
