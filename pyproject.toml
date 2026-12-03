@@ -25,7 +25,10 @@ Repository = "https://github.com/sbadredd/symtt"
 Paper = "https://arxiv.org/abs/2611.13862"
 
 [dependency-groups]
-dev = ["pytest>=8.0"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=7.1.0",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["symtt"]
