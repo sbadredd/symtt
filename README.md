@@ -54,7 +54,7 @@ h_y = h.marginalize(["x", "z"], weights={"x": torch.rand(4), "z": torch.rand(3)}
 w = {"x": torch.rand(32, 4), "y": torch.rand(32, 5), "z": torch.rand(32, 3)}
 mantissa, log_scale = weighted_inner([f, g], w, var_order=["x", "y", "z"])  # value = mantissa * exp(log_scale)
 
-# Most likely assignments
+# Most likely assignments (if the TT encodes some likelihood or truth degree)
 assignments, values = topk(h, k=3)
 ```
 
