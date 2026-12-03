@@ -1,3 +1,15 @@
+"""HaTT: randomized recompression of a Hadamard product of two TTs, sketching the product
+without ever forming it.
+If you use this method, please cite the original paper(s).
+
+References:
+  - Z. Sun, J. Huang, C. Xiao, C. Yang. HaTT: Hadamard avoiding TT recompression. 2024.
+    https://arxiv.org/abs/2410.04385
+  - H. Al Daas, G. Ballard, P. Cazeaux, E. Hallman, A. Miedlar, M. Pasha, T. W. Reid,
+    A. K. Saibaba. Randomized algorithms for rounding in the Tensor-Train format. 2021.
+    https://arxiv.org/abs/2110.04393
+"""
+
 from __future__ import annotations
 
 import logging

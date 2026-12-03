@@ -1,3 +1,14 @@
+"""RSI: recursive sketched interpolation of the Hadamard product of several TTs.
+If you use this method, please cite the original paper(s).
+
+References:
+  - Z. Meng, Y. Khoo, J. Li, E. M. Stoudenmire. Recursive Sketched Interpolation: Efficient
+    Hadamard Products of Tensor Trains. 2026. https://arxiv.org/abs/2602.17974
+  - H. Al Daas, G. Ballard, P. Cazeaux, E. Hallman, A. Miedlar, M. Pasha, T. W. Reid,
+    A. K. Saibaba. Randomized algorithms for rounding in the Tensor-Train format. 2021.
+    https://arxiv.org/abs/2110.04393
+"""
+
 from __future__ import annotations
 
 import logging

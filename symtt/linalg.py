@@ -138,8 +138,10 @@ def prrldu(
     torch.Tensor,
     float,
 ]:
-    """
-    Computes the Partial Rank-Revealing LDU Decomposition with complete pivoting.
+    """Computes the Partial Rank-Revealing LDU Decomposition with complete pivoting.
+
+    As used for tensor cross interpolation in Núñez Fernández et al., SciPost Phys. 18, 104
+    (2025), https://doi.org/10.21468/SciPostPhys.18.3.104.
 
     This algorithm decomposes a matrix such that P @ M @ Q ≈ L @ D @ U, where P and Q
     are permutation matrices applied to the rows and columns, respectively. The decomposition

@@ -1,3 +1,17 @@
+"""Tensor cross interpolation (TCI) of the Hadamard product of several TTs, with maxvol pivots
+and a partially rank-revealing LDU (prrLDU) for the interpolation step.
+If you use this method, please cite the original paper(s).
+
+References:
+  - I. Oseledets, E. Tyrtyshnikov. TT-cross approximation for multidimensional arrays.
+    Linear Algebra Appl. 432(1), 2010. https://doi.org/10.1016/j.laa.2009.07.024
+  - Y. Núñez Fernández et al. Learning tensor networks with tensor cross interpolation: new
+    algorithms and libraries. SciPost Phys. 18, 104, 2025. https://doi.org/10.21468/SciPostPhys.18.3.104
+  - S. A. Goreinov, I. V. Oseledets, D. V. Savostyanov, E. E. Tyrtyshnikov, N. L. Zamarashkin.
+    How to find a good submatrix. In Matrix Methods: Theory, Algorithms and Applications, 2010.
+    https://doi.org/10.1142/9789812836021_0015
+"""
+
 from __future__ import annotations
 
 import logging

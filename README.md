@@ -28,6 +28,20 @@ uv sync && uv run pytest
 | `symtt.sketch`, `symtt.maxvol`, `symtt.linalg` | Building blocks: Khatri-Rao and TT sketches, maxvol pivoting, truncated/robust SVD and QR, prrLDU. |
 | `symtt.contract` | `contract`: einsum with readable multi-letter (einops-style) index names, backed by opt_einsum. |
 
+## Algorithms and references
+
+`symtt` provides PyTorch implementations (GPU-ready, batched where possible) of the following
+tensor-train algorithms. **If you use one of them, please also cite the original paper(s).**
+
+| Algorithm | In `symtt` | Original work |
+| --- | --- | --- |
+| TT-SVD and TT rounding | `tt_svd`, `TT.round`, `SymTT.round`, `ops.hround` (rounding of a Hadamard product, site by site) | Oseledets, [Tensor-Train Decomposition](https://doi.org/10.1137/090752286), SIAM J. Sci. Comput. 2011 |
+| HaTT | `ops.hatt`, `ops.hatt_iterative` | Sun, Huang, Xiao, Yang, [HaTT: Hadamard avoiding TT recompression](https://arxiv.org/abs/2410.04385), 2024 |
+| Tensor cross interpolation (TCI) | `ops.tci` | Oseledets, Tyrtyshnikov, [TT-cross approximation for multidimensional arrays](https://doi.org/10.1016/j.laa.2009.07.024), Linear Algebra Appl. 2010; prrLDU variant from Núñez Fernández et al., [Learning tensor networks with tensor cross interpolation](https://doi.org/10.21468/SciPostPhys.18.3.104), SciPost Phys. 2025 |
+| Recursive sketched interpolation (RSI) | `ops.rsi` | Meng, Khoo, Li, Stoudenmire, [Recursive Sketched Interpolation: Efficient Hadamard Products of Tensor Trains](https://arxiv.org/abs/2602.17974), 2026 |
+| Khatri-Rao and TT random sketches | `symtt.sketch` | Al Daas et al., [Randomized algorithms for rounding in the Tensor-Train format](https://arxiv.org/abs/2110.04393), 2021 |
+| Maxvol and rectangular maxvol | `symtt.maxvol` (ported from [teneva](https://github.com/AndreiChertkov/teneva), MIT) | Goreinov et al., [How to find a good submatrix](https://doi.org/10.1142/9789812836021_0015), 2010; Mikhalev, Oseledets, [Rectangular maximum-volume submatrices and their applications](https://arxiv.org/abs/1502.07838), Linear Algebra Appl. 2018 |
+
 ## Example
 
 ```python
@@ -60,7 +74,8 @@ assignments, values = topk(h, k=3)
 
 ## Citation
 
-If you use symtt in your work, please cite the paper it was developed for:
+If you use symtt in your work, please cite the paper it was developed for (and, for the
+algorithms above, their original papers):
 
 ```bibtex
 @inproceedings{badreddine2026where,
@@ -75,4 +90,5 @@ If you use symtt in your work, please cite the paper it was developed for:
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). `symtt/maxvol.py` contains code adapted from teneva (MIT); its
+notice is reproduced in [LICENSE](LICENSE).

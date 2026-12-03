@@ -1,3 +1,18 @@
+"""Maximum-volume row selection (maxvol, rectangular maxvol) and maxvol-based right environments.
+
+``maxvol`` and ``maxvol_rect`` are PyTorch ports of the implementations in teneva
+(https://github.com/AndreiChertkov/teneva, MIT License,
+Copyright (C) 2020-2024 Andrei Chertkov, Gleb Ryzhakov, Ivan Oseledets).
+If you use this method, please cite the original paper(s).
+
+References:
+  - S. A. Goreinov, I. V. Oseledets, D. V. Savostyanov, E. E. Tyrtyshnikov, N. L. Zamarashkin.
+    How to find a good submatrix. In Matrix Methods: Theory, Algorithms and Applications, 2010.
+    https://doi.org/10.1142/9789812836021_0015
+  - A. Mikhalev, I. V. Oseledets. Rectangular maximum-volume submatrices and their
+    applications. Linear Algebra Appl. 538, 2018. https://arxiv.org/abs/1502.07838
+"""
+
 from __future__ import annotations
 
 from functools import reduce

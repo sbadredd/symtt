@@ -1,3 +1,13 @@
+"""Random sketches of tensor trains: Khatri-Rao product (KRP) and TT sketches, and their
+right environments.
+If you use this method, please cite the original paper(s).
+
+References:
+  - H. Al Daas, G. Ballard, P. Cazeaux, E. Hallman, A. Miedlar, M. Pasha, T. W. Reid,
+    A. K. Saibaba. Randomized algorithms for rounding in the Tensor-Train format. 2021.
+    https://arxiv.org/abs/2110.04393
+"""
+
 from __future__ import annotations
 
 from typing import Literal

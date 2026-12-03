@@ -1,3 +1,13 @@
+"""TT-Round of a Hadamard product, computed site by site without forming the full-rank product.
+
+The rounding (QR sweep + truncated SVD sweep) is the TT-rounding algorithm of Oseledets.
+If you use this method, please cite the original paper(s).
+
+References:
+  - I. V. Oseledets. Tensor-Train Decomposition. SIAM J. Sci. Comput. 33(5), 2011.
+    https://doi.org/10.1137/090752286
+"""
+
 from __future__ import annotations
 
 import logging
