@@ -11,8 +11,8 @@ on a variable gets an identity core at that position.
 ## Install
 
 ```bash
-pip install git+https://github.com/sbadredd/symtt.git
-# or, from a checkout
+pip install symtt
+# or, for development, from a checkout
 uv sync && uv run pytest
 ```
 
